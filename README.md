@@ -2,7 +2,8 @@
 
 Full-stack web platform for **Faizan Real Estate & Construction**, built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Supabase (PostgreSQL)**, and **Python (FastAPI)** featuring an architectural Navy & Brushed Champagne Gold glassmorphic UI aligned with `frc-logo.jpeg`.
 
-> **Developer & AI Agent Reference**: See [AGENTS.md](./AGENTS.md) for the complete architecture, database schema, REST API contract, design tokens, and development conventions.
+- **GitHub Repository**: https://github.com/khawajanaqeeb/FRC
+- **Developer & AI Agent Reference**: See [AGENTS.md](./AGENTS.md) for the complete architecture, database schema, REST API contract, design tokens, and development conventions.
 
 ## Structure
 - `supabase/` — PostgreSQL schema with Row Level Security ([schema.sql](./supabase/schema.sql)) and initial catalog seed ([seed.sql](./supabase/seed.sql))
@@ -26,12 +27,12 @@ Full-stack web platform for **Faizan Real Estate & Construction**, built with **
    *(Alternatively, configure `backend/.env` and run `backend\.venv\Scripts\python.exe backend\scripts\seed_supabase.py`.)*
 
 2. **Deploy Frontend to Vercel**:
-   - Import this repository in Vercel and set **Root Directory** to `frontend`.
-   - Add the environment variables from `frontend/.env.example`:
+   - Import `khawajanaqeeb/FRC` in Vercel and set **Root Directory** to `frontend`.
+   - Add the environment variables from `frontend/.env.example` (found in Supabase **Project Settings -> Data API / API Keys**):
      - `NEXT_PUBLIC_SUPABASE_URL`
      - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-     - `SUPABASE_SERVICE_ROLE_KEY` *(recommended server-only secret for returning saved inquiry references)*
-   - Deploy. Next.js Server Components and `/api/*` Route Handlers will connect directly to Supabase.
+     - `SUPABASE_SERVICE_ROLE_KEY` *(server-only secret; never expose with `NEXT_PUBLIC_`)*
+   - Deploy, then verify `https://<your-app>.vercel.app/api/health` returns `"backend": "supabase"`.
 
 ## Running Locally
 
