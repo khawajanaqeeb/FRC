@@ -49,8 +49,14 @@ CREATE TABLE IF NOT EXISTS public.projects (
     summary TEXT NOT NULL,
     highlights JSONB NOT NULL DEFAULT '[]'::jsonb,
     image_url TEXT NOT NULL,
+    brochure_url TEXT,
+    pamphlets JSONB NOT NULL DEFAULT '[]'::jsonb,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Safe upgrade for existing databases
+ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS brochure_url TEXT;
+ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS pamphlets JSONB NOT NULL DEFAULT '[]'::jsonb;
 
 -- 3. Client Consultations & Site Visit Inquiries
 CREATE TABLE IF NOT EXISTS public.inquiries (

@@ -247,7 +247,7 @@ ON CONFLICT (slug) DO UPDATE SET
 INSERT INTO public.projects (
     slug, title, division, status, progress_percent,
     client_type, location, built_up_area, completion_quarter,
-    budget_tier, summary, highlights, image_url
+    budget_tier, summary, highlights, image_url, brochure_url, pamphlets
 ) VALUES
 (
     'jannat-tower-1-ntr1',
@@ -262,7 +262,9 @@ INSERT INTO public.projects (
     'Flagship NTR1',
     'Our primary residential and commercial landmark at NTR1, Karachi featuring modern 2 & 3-bedroom apartments above high-footfall ground and mezzanine retail shops.',
     '["Prime NTR1 location with rapid investor appreciation","Grade-60 steel RCC frame & grey structure well advanced","Apartments & commercial shops open for easy installment booking"]'::jsonb,
-    '/images/property-commercial.png'
+    '/images/property-commercial.png',
+    NULL,
+    '["https://coutwxxcrxiumezynuev.supabase.co/storage/v1/object/public/project-media/jannat-tower-1/WhatsApp%20Image%202026-12-04%20at%202.27.44%20PM.jpeg"]'::jsonb
 ),
 (
     'jannat-tower-2-ntr1',
@@ -277,7 +279,9 @@ INSERT INTO public.projects (
     'Flagship NTR1',
     'Sister flagship tower to Jannat Tower 1 at NTR1, Karachi delivering executive corner apartments and main-boulevard commercial shops with modern glass-and-stone architecture.',
     '["Corner West-open apartments & boulevard retail showrooms","High-speed lifts, standby power & firefighting infrastructure","Transparent milestone-linked construction schedule"]'::jsonb,
-    '/images/construction-site.png'
+    '/images/construction-site.png',
+    NULL,
+    '[]'::jsonb
 ),
 (
     'ntr1-gold-block-villas',
@@ -292,7 +296,9 @@ INSERT INTO public.projects (
     'Turnkey Homes',
     'Cluster of bespoke 120 Sq Yds double-story villas delivered in Gold Block, NTR1 near MRR Roshan Mall with complete turnkey finishes.',
     '["100% delivered & occupied on schedule","Seismic-compliant RCC structure & waterproofing","Modern elevations with custom woodwork & tiled baths"]'::jsonb,
-    '/images/property-courtyard.png'
+    '/images/property-courtyard.png',
+    NULL,
+    '[]'::jsonb
 ),
 (
     'scheme-33-commercial-arcade',
@@ -307,7 +313,9 @@ INSERT INTO public.projects (
     'Commercial Plaza',
     'Multi-story neighborhood retail arcade and office suites serving Scheme 33 with wide shop frontages and dedicated visitor parking.',
     '["Ground + 4 commercial floors fully operational","High rental occupancy from day one","Dedicated transformer & backup generator infrastructure"]'::jsonb,
-    '/images/property-commercial.png'
+    '/images/property-commercial.png',
+    NULL,
+    '[]'::jsonb
 ),
 (
     'dha-phase-6-custom-bungalow',
@@ -322,7 +330,9 @@ INSERT INTO public.projects (
     'Luxury Bungalow',
     'Custom-designed 500 Sq Yds luxury bungalow featuring basement leisure lounge, Italian tile cladding, and 15kW hybrid solar integration.',
     '["Delivered turnkey from architectural drawing to handover","Full basement waterproofing & Grade-60 steel framing","Custom kitchens, wardrobes & smart lighting"]'::jsonb,
-    '/images/hero-villa.png'
+    '/images/hero-villa.png',
+    NULL,
+    '[]'::jsonb
 ),
 (
     'm9-farmhouse-retreats-karachi',
@@ -337,7 +347,9 @@ INSERT INTO public.projects (
     'Luxury Farmhouses',
     'Gated collection of 2,000 Sq Yds leisure farmhouses off M-9 Super Highway with private pools, boundary security, and orchard landscaping.',
     '["Boundary walls, approach roads & water borewells complete","Pool shells & main pavilions under active finishing","Available for outright purchase & custom build"]'::jsonb,
-    '/images/property-farmhouse.png'
+    '/images/property-farmhouse.png',
+    NULL,
+    '[]'::jsonb
 )
 ON CONFLICT (slug) DO UPDATE SET
     title = EXCLUDED.title,
@@ -351,4 +363,6 @@ ON CONFLICT (slug) DO UPDATE SET
     budget_tier = EXCLUDED.budget_tier,
     summary = EXCLUDED.summary,
     highlights = EXCLUDED.highlights,
-    image_url = EXCLUDED.image_url;
+    image_url = EXCLUDED.image_url,
+    brochure_url = EXCLUDED.brochure_url,
+    pamphlets = EXCLUDED.pamphlets;

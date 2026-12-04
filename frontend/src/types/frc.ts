@@ -47,6 +47,8 @@ export interface ConstructionProject {
   summary: string;
   highlights: string[];
   image_url: string;
+  brochure_url?: string | null;
+  pamphlets?: string[];
 }
 
 export interface InquiryPayload {

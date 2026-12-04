@@ -81,5 +81,7 @@ export function mapProjectRow(row: Record<string, unknown>): ConstructionProject
     summary: String(row.summary),
     highlights: Array.isArray(row.highlights) ? (row.highlights as string[]) : [],
     image_url: String(row.image_url),
+    brochure_url: row.brochure_url ? String(row.brochure_url) : null,
+    pamphlets: Array.isArray(row.pamphlets) ? (row.pamphlets as string[]) : [],
   };
 }

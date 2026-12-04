@@ -355,6 +355,10 @@ export const FALLBACK_PROJECTS: ConstructionProject[] = [
       "Apartments & commercial shops open for easy installment booking",
     ],
     image_url: "/images/property-commercial.png",
+    brochure_url: null,
+    pamphlets: [
+      "https://coutwxxcrxiumezynuev.supabase.co/storage/v1/object/public/project-media/jannat-tower-1/WhatsApp%20Image%202026-12-04%20at%202.27.44%20PM.jpeg",
+    ],
   },
   {
     id: 2,

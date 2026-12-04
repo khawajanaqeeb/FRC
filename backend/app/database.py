@@ -62,10 +62,21 @@ def init_db() -> None:
                 budget_tier TEXT NOT NULL,
                 summary TEXT NOT NULL,
                 highlights_json TEXT NOT NULL,
-                image_url TEXT NOT NULL
+                image_url TEXT NOT NULL,
+                brochure_url TEXT,
+                pamphlets_json TEXT NOT NULL DEFAULT '[]'
             )
             """
         )
+        # Safe migration for existing local frc.db
+        existing_cols = {
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(projects)").fetchall()
+        }
+        if "brochure_url" not in existing_cols:
+            conn.execute("ALTER TABLE projects ADD COLUMN brochure_url TEXT")
+        if "pamphlets_json" not in existing_cols:
+            conn.execute("ALTER TABLE projects ADD COLUMN pamphlets_json TEXT NOT NULL DEFAULT '[]'")
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS inquiries (
@@ -148,8 +159,9 @@ def seed_db() -> None:
                     INSERT INTO projects (
                         slug, title, division, status, progress_percent,
                         client_type, location, built_up_area, completion_quarter,
-                        budget_tier, summary, highlights_json, image_url
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        budget_tier, summary, highlights_json, image_url,
+                        brochure_url, pamphlets_json
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         proj["slug"],
@@ -165,6 +177,8 @@ def seed_db() -> None:
                         proj["summary"],
                         json.dumps(proj["highlights"]),
                         proj["image_url"],
+                        proj.get("brochure_url"),
+                        json.dumps(proj.get("pamphlets", [])),
                     ),
                 )
         conn.commit()
