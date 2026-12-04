@@ -67,13 +67,13 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#c8a566] shrink-0" />
-                <a href="mailto:advisory@faizanrealestate.com" className="hover:text-[#e8cf94]">
-                  advisory@faizanrealestate.com
+                <a href="mailto:frc.realestatemarketing@gmail.com" className="hover:text-[#e8cf94]">
+                  frc.realestatemarketing@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Building2 className="w-4 h-4 text-[#c8a566] shrink-0" />
-                <span>Mon – Sat: 9:30 AM – 7:00 PM</span>
+                <span>Mon – Sunday: 11:00 AM – 7:00 PM</span>
               </li>
             </ul>
           </div>
@@ -95,7 +95,7 @@ export function Footer() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@domain.com"
+                placeholder="frc.realestatemarketing@gmail.com"
                 className="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm"
               />
               <button
