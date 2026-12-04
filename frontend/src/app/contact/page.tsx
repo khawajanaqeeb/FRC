@@ -12,22 +12,11 @@ export const metadata: Metadata = {
 
 const OFFICES = [
   {
-    city: "Islamabad HQ",
-    address: "Suite 402, Meridian Plaza, Jinnah Avenue, Blue Area, Islamabad",
-    phone: "+92 51 844 2900",
+    city: "FRC Head Office",
+    address: "Shop No. 4, MRR Roshan Mall & Enclave, Near GFS Kapra Market, Gold Block",
+    phone: "+92 331 1374965",
+    phoneHref: "tel:+923311374965",
     hours: "Mon – Sat, 9:30 AM – 7:00 PM",
-  },
-  {
-    city: "Rawalpindi / Bahria Office",
-    address: "Plaza 18, Civic Center, Bahria Town Phase 4, Rawalpindi",
-    phone: "+92 51 573 4180",
-    hours: "Mon – Sat, 10:00 AM – 7:00 PM",
-  },
-  {
-    city: "Lahore Regional Desk",
-    address: "2nd Floor, Commercial Hub, Sector Z, DHA Phase 3, Lahore",
-    phone: "+92 42 357 88910",
-    hours: "Mon – Sat, 10:00 AM – 6:30 PM",
   },
 ];
 
@@ -69,7 +58,9 @@ export default function ContactPage() {
               </p>
               <p className="flex items-center gap-2.5 text-sm text-[#d8d2c3]">
                 <Phone className="w-4 h-4 text-[#c8a566] shrink-0" />
-                <span>{office.phone}</span>
+                <a href={office.phoneHref} className="hover:text-[#e8cf94] transition-colors">
+                  {office.phone}
+                </a>
               </p>
               <p className="flex items-center gap-2.5 text-xs text-[#b9c3cf]">
                 <Clock className="w-4 h-4 text-[#c8a566] shrink-0" />

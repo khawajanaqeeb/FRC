@@ -54,16 +54,16 @@ export function Footer() {
 
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#e8cf94]">
-              Headquarters
+              Head Office
             </h3>
             <ul className="space-y-3 text-sm text-[#b9c3cf]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#c8a566] shrink-0 mt-0.5" />
-                <span>Suite 402, Meridian Plaza, Jinnah Avenue, Blue Area, Islamabad</span>
+                <span>Shop No. 4, MRR Roshan Mall &amp; Enclave, Near GFS Kapra Market, Gold Block</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#c8a566] shrink-0" />
-                <a href="tel:+92518442900" className="hover:text-[#e8cf94]">+92 51 844 2900</a>
+                <a href="tel:+923311374965" className="hover:text-[#e8cf94]">+92 331 1374965</a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#c8a566] shrink-0" />
