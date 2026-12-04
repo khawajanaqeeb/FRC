@@ -13,7 +13,7 @@ interface InquiryFormProps {
 }
 
 export function InquiryForm({
-  defaultService = "Property Purchase",
+  defaultService = "Jannat Tower 1 & 2 Booking",
   propertySlug,
   propertyTitle,
   compact = false,
@@ -151,12 +151,13 @@ export function InquiryForm({
             }
             className="glass-input w-full px-4 py-3 rounded-xl text-sm"
           >
-            <option value="Property Purchase">Property Purchase</option>
+            <option value="Jannat Tower 1 & 2 Booking">Jannat Tower 1 &amp; 2 Booking (NTR1)</option>
+            <option value="Property Sale / Purchase">Sale / Purchase (Plot, Flat, House, Shop)</option>
+            <option value="Property Rent / Lease">Rent / Lease (Karachi)</option>
             <option value="Site Visit Request">Site Visit Request</option>
-            <option value="Custom Home Construction">Custom Home Construction</option>
-            <option value="Commercial Development">Commercial Development</option>
-            <option value="Architectural & Interior Design">Architectural &amp; Interior Design</option>
-            <option value="Investment Advisory">Investment Advisory</option>
+            <option value="Custom Home Construction">Custom House / Bungalow Construction</option>
+            <option value="Commercial Development">Commercial Construction</option>
+            <option value="Investment Advisory">Karachi Investment Advisory</option>
           </select>
         </div>
       </div>

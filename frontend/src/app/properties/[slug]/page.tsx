@@ -212,7 +212,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailProps
                 Book Viewing or Request Dossier
               </h3>
               <p className="text-xs text-[#b9c3cf] mt-1">
-                Receive floorplans, CDA/DHA verification papers, and guided tour availability.
+                Receive floorplans, SBCA/MDA/DHA verification papers, and guided tour availability.
               </p>
             </div>
             <InquiryForm

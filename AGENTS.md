@@ -8,7 +8,7 @@ Comprehensive project reference for AI coding agents and human developers workin
 
 - **Repository**: `https://github.com/khawajanaqeeb/FRC`
 - **Company Name**: Faizan Real Estate & Construction (`FRC`)
-- **Domain**: Verified real estate brokerage (residential villas, apartments, commercial plazas, prime plots) and PEC-aligned turnkey construction, architectural BIM design, and project management across **Islamabad**, **Rawalpindi**, and **Lahore**.
+- **Domain**: Karachi-exclusive real estate (sale, purchase, and rent of plots, apartments, houses, villas, bungalows, shops, and farmhouses) and PEC-aligned turnkey construction — primary projects **Jannat Tower 1** and **Jannat Tower 2** (Apartments & Shops) at prime **NTR1**, Karachi.
 - **Brand Logo**: Official crest located at `frc-logo.jpeg` (root) and served in the web app from `frontend/public/images/frc-logo.jpeg`.
 - **Visual Theme**: Navy & Brushed Champagne Gold **Glassmorphism** derived directly from `frc-logo.jpeg`:
   - Midnight Canvas: `#051324`

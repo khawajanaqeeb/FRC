@@ -19,18 +19,18 @@ const PACKAGE_OPTIONS: {
 ];
 
 export function ConstructionEstimator() {
-  const [areaSqft, setAreaSqft] = useState<number>(3800);
+  const [areaSqft, setAreaSqft] = useState<number>(2200);
   const [packageTier, setPackageTier] =
     useState<EstimateRequest["package_tier"]>("turnkey_standard");
   const [floors, setFloors] = useState<EstimateRequest["floors"]>("2");
-  const [city, setCity] = useState<EstimateRequest["city"]>("Islamabad");
+  const [city, setCity] = useState<EstimateRequest["city"]>("Karachi — NTR1 / Scheme 33");
   const [includeBasement, setIncludeBasement] = useState<boolean>(false);
   const [estimate, setEstimate] = useState<EstimateResponse>(() =>
     computeLocalEstimate({
-      area_sqft: 3800,
+      area_sqft: 2200,
       package_tier: "turnkey_standard",
       floors: "2",
-      city: "Islamabad",
+      city: "Karachi — NTR1 / Scheme 33",
       include_basement: false,
     }),
   );
@@ -120,11 +120,11 @@ export function ConstructionEstimator() {
               onChange={(e) => setAreaSqft(Number(e.target.value))}
               className="w-full accent-[#c8a566] cursor-pointer"
             />
-            <div className="flex gap-2 pt-1">
+            <div className="flex gap-2 pt-1 flex-wrap">
               {[
-                { label: "5 Marla (1,950)", val: 1950 },
-                { label: "10 Marla (3,350)", val: 3350 },
-                { label: "1 Kanal (4,850)", val: 4850 },
+                { label: "120 Sq Yds (2,200)", val: 2200 },
+                { label: "240 Sq Yds (3,800)", val: 3800 },
+                { label: "500 Sq Yds (5,800)", val: 5800 },
               ].map((preset) => (
                 <button
                   key={preset.val}
@@ -141,7 +141,7 @@ export function ConstructionEstimator() {
           <div className="space-y-4">
             <div className="space-y-1.5">
               <label htmlFor="est-city" className="text-xs font-semibold uppercase tracking-wider text-[#e8cf94] block">
-                3. Project City
+                3. Karachi Zone
               </label>
               <select
                 id="est-city"
@@ -149,9 +149,9 @@ export function ConstructionEstimator() {
                 onChange={(e) => setCity(e.target.value as EstimateRequest["city"])}
                 className="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm"
               >
-                <option value="Islamabad">Islamabad</option>
-                <option value="Rawalpindi">Rawalpindi</option>
-                <option value="Lahore">Lahore</option>
+                <option value="Karachi — NTR1 / Scheme 33">Karachi — NTR1 / Scheme 33</option>
+                <option value="Karachi — DHA / Clifton">Karachi — DHA / Clifton</option>
+                <option value="Karachi — Bahria / M-9">Karachi — Bahria / M-9</option>
               </select>
             </div>
 

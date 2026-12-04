@@ -42,13 +42,13 @@ const SERVICES = [
   {
     icon: Compass,
     title: "Architecture, 3D BIM & Interiors",
-    desc: "CDA/DHA submission drawings, 3D photorealistic walkthroughs, clash-free MEP coordination, and bespoke furniture/lighting fit-outs.",
+    desc: "SBCA/MDA/DHA Karachi submission drawings, 3D photorealistic walkthroughs, clash-free MEP coordination, and bespoke interior fit-outs.",
     specs: ["Authority NOC drawing packages", "Solar orientation & thermal modeling", "Custom kitchen & wardrobe joinery"],
   },
 ];
 
 const PHASES = [
-  { step: "01", title: "Site Survey & Soil Analysis", detail: "Topographical survey, borehole geotechnical report, and CDA/DHA bylaw study." },
+  { step: "01", title: "Site Survey & Soil Analysis", detail: "Topographical survey, borehole geotechnical report, and SBCA/MDA/DHA Karachi bylaw study." },
   { step: "02", title: "Architectural & Structural BIM", detail: "3D visualizations, seismic structural design, and authority approval submissions." },
   { step: "03", title: "Locked BOQ & Milestone Contract", detail: "Transparent brand-by-brand material schedule and stage-linked payment plan." },
   { step: "04", title: "Sub-Structure & RCC Frame", detail: "Excavation, termite proofing, waterproofing, steel inspection, and concrete pours." },
@@ -58,7 +58,7 @@ const PHASES = [
 
 const MATERIAL_STANDARDS = [
   { category: "Structural Steel", standard: "Amreli / Mughal Grade-60 Deformed Rebar (Batch Tested)" },
-  { category: "Cement & Concrete", standard: "Bestway / Maple Leaf OPC with Ready-Mix 3000–4500 PSI" },
+  { category: "Cement & Concrete", standard: "Lucky / Power OPC Cement with Ready-Mix 3000–4500 PSI" },
   { category: "Electrical & Cabling", standard: "Pakistan Cables / Fast Cables Fire-Retardant + Schneider Breakers" },
   { category: "Plumbing & Drainage", standard: "Dadex / Turkplast PPRC & uPVC Pressure-Tested Lines" },
   { category: "Sanitary & Brassware", standard: "Grohe / Porta / Kohler Concealed Cistern Systems" },
@@ -80,9 +80,9 @@ export default function ConstructionPage() {
             <span className="gold-text">Structural Truth</span>
           </h1>
           <p className="text-sm sm:text-base text-[#d8d2c3] leading-relaxed">
-            Whether commissioning a 10-Marla designer residence, a 1-Kanal executive villa, or an 8-story
-            commercial plaza, Faizan Real Estate &amp; Construction delivers fixed-price transparency and
-            documented engineering rigor.
+            Whether commissioning a 120 Sq Yds designer house in NTR1, a 500 Sq Yds bungalow in DHA Karachi, or a
+            multi-story apartment &amp; commercial tower, Faizan Real Estate &amp; Construction delivers fixed-price
+            transparency and documented engineering rigor.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <a href="#estimator" className="btn-gold px-6 py-3.5 rounded-2xl text-xs uppercase tracking-wider">

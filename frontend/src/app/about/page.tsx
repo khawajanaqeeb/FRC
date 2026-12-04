@@ -11,17 +11,17 @@ export const metadata: Metadata = {
 };
 
 const MILESTONES = [
-  { year: "2014", title: "Foundation in Islamabad", desc: "Established as a boutique residential brokerage and civil contracting practice serving CDA sectors." },
-  { year: "2018", title: "PEC & Turnkey Expansion", desc: "Launched dedicated architectural BIM & structural engineering studio for DHA and Bahria Town villas." },
-  { year: "2022", title: "Commercial High-Rise Division", desc: "Expanded into multi-basement Grade-A commercial plazas and institutional healthcare facilities." },
-  { year: "2026", title: "1.8M+ Sq Ft Milestone", desc: "Surpassed 42 delivered developments with a 99.2% on-time handover record across three major cities." },
+  { year: "2014", title: "Foundation in Karachi", desc: "Established as a trusted Karachi real estate brokerage and residential contracting practice for plots, houses, and shops." },
+  { year: "2018", title: "Turnkey Villas & Bungalows", desc: "Expanded into custom turnkey construction for 120–500 Sq Yds houses, villas, and luxury bungalows across Karachi." },
+  { year: "2023", title: "NTR1 Gold Block Presence", desc: "Opened our dedicated Head Office at MRR Roshan Mall & Enclave (Gold Block) serving North Town Residency and Scheme 33." },
+  { year: "2026", title: "Jannat Tower 1 & 2 Launch", desc: "Leading residential-cum-commercial development at prime NTR1 with modern apartments and commercial shops." },
 ];
 
 const LEADERSHIP = [
   {
     name: "Faizan Ahmed",
     role: "Founder & Chief Executive Officer",
-    bio: "14+ years leading real estate development, land structuring, and institutional joint ventures across Islamabad and Lahore.",
+    bio: "Leading Karachi real estate sales, rentals, land structuring, and flagship developments including Jannat Tower 1 & 2 at NTR1.",
   },
   {
     name: "Engr. Tariq Javed, PE",
@@ -91,7 +91,7 @@ export default function AboutPage() {
           {
             icon: ShieldCheck,
             title: "Legal & Financial Clarity",
-            desc: "Every transaction is supported by verified CDA, DHA, RDA, or Bahria Town documentation and transparent escrow milestones.",
+            desc: "Every Karachi transaction is supported by verified SBCA, MDA, KDA, or DHA documentation and transparent payment milestones.",
           },
           {
             icon: Compass,
@@ -173,7 +173,7 @@ export default function AboutPage() {
           <Building2 className="w-6 h-6 text-[#c8a566]" />
           <div>
             <p className="text-sm font-bold text-[#f7f4eb]">PEC Registered Constructor &amp; Licensed Real Estate Advisors</p>
-            <p className="text-xs text-[#b9c3cf]">Serving Islamabad, Rawalpindi, Lahore, and Overseas Pakistani Investors</p>
+            <p className="text-xs text-[#b9c3cf]">Exclusively serving Karachi — Sale, Purchase, Rent &amp; Turnkey Construction</p>
           </div>
         </div>
         <Link href="/contact" className="btn-gold px-6 py-3 rounded-2xl text-xs uppercase tracking-wider">

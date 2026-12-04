@@ -9,22 +9,28 @@ import type { Property } from "@/types/frc";
 interface PropertiesExplorerProps {
   initialProperties: Property[];
   initialCategory?: string;
-  initialCity?: string;
+  initialStatus?: string;
 }
 
-const CATEGORIES = ["All", "Residential Villa", "Luxury Apartment", "Commercial Plaza", "Prime Plot"];
-const STATUSES = ["All", "Ready to Move", "Under Construction", "Booking Open", "Possession Ready"];
-const CITIES = ["All", "Islamabad", "Rawalpindi", "Lahore"];
+const CATEGORIES = [
+  "All",
+  "Apartment",
+  "Commercial Shop",
+  "Villa",
+  "Bungalow",
+  "Plot",
+  "Farmhouse",
+];
+const STATUSES = ["All", "Booking Open", "Under Construction", "Ready to Move", "For Sale / Rent", "Possession Ready"];
 
 export function PropertiesExplorer({
   initialProperties,
   initialCategory = "All",
-  initialCity = "All",
+  initialStatus = "All",
 }: PropertiesExplorerProps) {
   const [properties, setProperties] = useState<Property[]>(initialProperties);
   const [category, setCategory] = useState(initialCategory);
-  const [status, setStatus] = useState("All");
-  const [city, setCity] = useState(initialCity);
+  const [status, setStatus] = useState(initialStatus);
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc">("featured");
   const [loading, setLoading] = useState(false);
@@ -33,7 +39,7 @@ export function PropertiesExplorer({
     let active = true;
     const timer = setTimeout(async () => {
       setLoading(true);
-      const data = await fetchProperties({ category, status, city, search });
+      const data = await fetchProperties({ category, status, search });
       if (active) {
         setProperties(data);
         setLoading(false);
@@ -44,7 +50,7 @@ export function PropertiesExplorer({
       active = false;
       clearTimeout(timer);
     };
-  }, [category, status, city, search]);
+  }, [category, status, search]);
 
   const sorted = useMemo(() => {
     const copy = [...properties];
@@ -53,12 +59,11 @@ export function PropertiesExplorer({
     return copy;
   }, [properties, sortBy]);
 
-  const hasFilters = category !== "All" || status !== "All" || city !== "All" || search.trim() !== "";
+  const hasFilters = category !== "All" || status !== "All" || search.trim() !== "";
 
   function resetFilters() {
     setCategory("All");
     setStatus("All");
-    setCity("All");
     setSearch("");
     setSortBy("featured");
   }
@@ -74,26 +79,13 @@ export function PropertiesExplorer({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by project name, DHA, Bahria Town, Blue Area, Gulberg..."
+              placeholder="Search Jannat Tower 1, Jannat Tower 2, NTR1, Gold Block, DHA, Farmhouse..."
               aria-label="Search properties"
               className="glass-input w-full pl-11 pr-4 py-3 rounded-2xl text-sm"
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:w-[540px]">
-            <select
-              aria-label="Filter by city"
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              className="glass-input px-3.5 py-3 rounded-2xl text-xs sm:text-sm"
-            >
-              {CITIES.map((c) => (
-                <option key={c} value={c}>
-                  {c === "All" ? "All Cities" : c}
-                </option>
-              ))}
-            </select>
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:w-[380px]">
             <select
               aria-label="Filter by status"
               value={status}
@@ -102,7 +94,7 @@ export function PropertiesExplorer({
             >
               {STATUSES.map((s) => (
                 <option key={s} value={s}>
-                  {s === "All" ? "All Statuses" : s}
+                  {s === "All" ? "All Statuses (Sale / Rent)" : s}
                 </option>
               ))}
             </select>

@@ -18,22 +18,23 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title: {
-    default: "Faizan Real Estate & Construction | Luxury Properties & Turnkey Builds",
+    default: "Faizan Real Estate & Construction | Karachi Properties, Jannat Tower 1 & 2",
     template: "%s | Faizan Real Estate & Construction",
   },
   description:
-    "Faizan Real Estate & Construction (FRC) delivers signature residential villas, Grade-A commercial towers, turnkey construction, and verified real estate advisory across Islamabad, Rawalpindi, and Lahore.",
+    "Faizan Real Estate & Construction (FRC) — Karachi's trusted real estate & construction partner for sale, purchase, and rent of plots, apartments, houses, villas, bungalows, shops, and farmhouses, featuring Jannat Tower 1 & Jannat Tower 2 at NTR1.",
   keywords: [
     "Faizan Real Estate & Construction",
-    "FRC Real Estate",
-    "Turnkey Construction Islamabad",
-    "Luxury Villas DHA Bahria",
-    "Commercial Real Estate Pakistan",
+    "FRC Karachi",
+    "Jannat Tower 1 NTR1",
+    "Jannat Tower 2 NTR1",
+    "North Town Residency Phase 1 Apartments Shops",
+    "Karachi Real Estate Sale Purchase Rent",
   ],
   openGraph: {
-    title: "Faizan Real Estate & Construction",
+    title: "Faizan Real Estate & Construction — Karachi",
     description:
-      "Architectural excellence, verified property investments, and turnkey structural engineering.",
+      "Primary projects: Jannat Tower 1 & Jannat Tower 2 (Apartments & Shops) at prime NTR1, Karachi, plus full sale, purchase & rent services.",
     type: "website",
   },
 };

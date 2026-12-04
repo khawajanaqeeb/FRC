@@ -16,7 +16,7 @@ const OFFICES = [
     address: "Shop No. 4, MRR Roshan Mall & Enclave, Near GFS Kapra Market, Gold Block",
     phone: "+92 331 1374965",
     phoneHref: "tel:+923311374965",
-    hours: "Mon – Sat, 9:30 AM – 7:00 PM",
+    hours: "Mon – Sunday, 11:00 AM – 7:00 PM",
   },
 ];
 
@@ -74,10 +74,10 @@ export default function ContactPage() {
             <div>
               <p className="text-xs uppercase tracking-wider text-[#e8cf94] font-bold">Direct Advisory Email</p>
               <a
-                href="mailto:advisory@faizanrealestate.com"
+                href="mailto:frc.realestatemarketing@gmail.com"
                 className="text-sm font-semibold text-[#f7f4eb] hover:text-[#e8cf94]"
               >
-                advisory@faizanrealestate.com
+                frc.realestatemarketing@gmail.com
               </a>
             </div>
           </div>

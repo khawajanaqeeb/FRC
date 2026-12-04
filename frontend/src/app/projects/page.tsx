@@ -5,9 +5,9 @@ import { ProjectsGallery } from "@/components/ProjectsGallery";
 import { SectionHeading } from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
-  title: "Construction Portfolio",
+  title: "Karachi Projects Portfolio",
   description:
-    "Completed and ongoing luxury villas, medical complexes, and corporate towers engineered by Faizan Real Estate & Construction.",
+    "Jannat Tower 1 & Jannat Tower 2 at NTR1 plus completed villas, bungalows, commercial arcades, and farmhouses in Karachi by Faizan Real Estate & Construction.",
 };
 
 export const dynamic = "force-dynamic";
@@ -21,7 +21,7 @@ export default async function ProjectsPage() {
         eyebrow="Built Heritage"
         title="Delivered &amp; Active"
         highlight="Developments"
-        description="Inspect our live construction milestones, built-up footprints, and delivered architectural landmarks across Islamabad, Rawalpindi, and Lahore."
+        description="Explore our primary flagship developments — Jannat Tower 1 & Jannat Tower 2 (Apartments & Shops) at prime NTR1 — alongside delivered villas, bungalows, and commercial builds across Karachi."
       />
 
       <ProjectsGallery projects={projects} />

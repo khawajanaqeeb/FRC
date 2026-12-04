@@ -343,9 +343,9 @@ def estimate_construction(payload: EstimateRequest) -> EstimateResponse:
     }
 
     city_factor = {
-        "Islamabad": 1.04,
-        "Rawalpindi": 0.98,
-        "Lahore": 1.02,
+        "Karachi — NTR1 / Scheme 33": 1.00,
+        "Karachi — DHA / Clifton": 1.08,
+        "Karachi — Bahria / M-9": 1.02,
     }[payload.city]
 
     floor_months = {
@@ -380,8 +380,8 @@ def estimate_construction(payload: EstimateRequest) -> EstimateResponse:
 
     notes = [
         f"Calculated for {payload.city} material & labor index ({city_factor:.2f}x).",
-        "Includes Grade-60 deformed steel, Maple Leaf / Bestway OPC cement, and daily site engineer supervision.",
-        "Final BOQ (Bill of Quantities) is locked after soil testing and architectural working drawings.",
+        "Includes Grade-60 deformed steel, Lucky / Power OPC cement, and daily site engineer supervision.",
+        "Final BOQ (Bill of Quantities) is locked after soil testing and SBCA-compliant working drawings.",
     ]
 
     return EstimateResponse(

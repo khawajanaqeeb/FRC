@@ -3,10 +3,11 @@ import { getSupabaseServerClient } from "@/lib/supabase";
 import type { InquiryPayload } from "@/types/frc";
 
 const ALLOWED_SERVICES = new Set<InquiryPayload["service_type"]>([
-  "Property Purchase",
+  "Jannat Tower 1 & 2 Booking",
+  "Property Sale / Purchase",
+  "Property Rent / Lease",
   "Custom Home Construction",
   "Commercial Development",
-  "Architectural & Interior Design",
   "Site Visit Request",
   "Investment Advisory",
 ]);

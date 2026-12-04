@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <p className="text-sm text-[#b9c3cf] leading-relaxed">
           We never sell or lease client contact records to third-party brokers or marketing lists. To request
           removal or modification of an inquiry record, write to{" "}
-          <span className="text-[#e8cf94]">advisory@faizanrealestate.com</span>.
+          <span className="text-[#e8cf94]">frc.realestatemarketing@gmail.com</span>.
         </p>
       </div>
     </div>

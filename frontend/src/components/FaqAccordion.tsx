@@ -5,20 +5,20 @@ import { ChevronDown } from "lucide-react";
 
 const FAQS = [
   {
-    q: "How does FRC verify property titles before listing?",
-    a: "Our legal desk conducts physical record verification at CDA, RDA, DHA, or Bahria Town transfer offices, checks NDC/allotment clearances, and confirms zero litigation encumbrances prior to onboarding.",
+    q: "What properties does FRC deal in across Karachi?",
+    a: "We operate exclusively in Karachi and handle complete sale, purchase, and rent of plots, apartments, houses, villas, bungalows, commercial shops, and farmhouses — including our primary projects Jannat Tower 1 and Jannat Tower 2 at NTR1.",
   },
   {
-    q: "Can overseas clients build a custom home with FRC remotely?",
-    a: "Yes. Over 40% of our custom turnkey villas are built for overseas clients. Contracts specify exact material brands, and our resident engineers share weekly drone progress, lab cube reports, and live video walkthroughs.",
+    q: "What units are available in Jannat Tower 1 and Jannat Tower 2 at NTR1?",
+    a: "Both Jannat Tower 1 and Jannat Tower 2 are located at a prime location in NTR1 (North Town Residency Phase 1), Karachi, offering modern 2 & 3-bedroom apartments alongside ground and mezzanine commercial shops on flexible installment plans.",
   },
   {
-    q: "Are construction prices locked once the BOQ is signed?",
-    a: "Yes. Once architectural drawings and soil reports are finalized, we issue a fixed-rate milestone Bill of Quantities (BOQ) protecting you against mid-project surprises.",
+    q: "How does FRC verify property documents before a deal?",
+    a: "Our team verifies allotment files, leases, SBCA/MDA/KDA/DHA records, and ownership clearances prior to every sale, purchase, or rental agreement so your investment stays 100% secure.",
   },
   {
-    q: "What warranty covers FRC-built homes and commercial plazas?",
-    a: "Every turnkey structure carries a 10-year structural integrity warranty alongside a 12-month defect liability period covering MEP, waterproofing, and finishing hardware.",
+    q: "Do you offer turnkey house and bungalow construction in Karachi?",
+    a: "Yes. From 120 Sq Yds houses in NTR1 to 500 Sq Yds bungalows in DHA Karachi, we provide fixed-BOQ grey structure and turnkey construction with Grade-60 steel and daily site supervision.",
   },
 ];
 

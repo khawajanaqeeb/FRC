@@ -31,7 +31,7 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <BrandLogo size="lg" />
             <p className="text-sm text-[#b9c3cf] leading-relaxed max-w-sm">
-              Trusted architectural development, PEC-aligned structural construction, and verified luxury real estate advisory across Islamabad, Rawalpindi, and Lahore.
+              Karachi&apos;s trusted partner for sale, purchase, and rent of plots, apartments, houses, villas, bungalows, shops, and farmhouses — led by our flagship projects Jannat Tower 1 &amp; Jannat Tower 2 at NTR1.
             </p>
             <div className="inline-flex items-center gap-2 glass-subtle px-3.5 py-2 rounded-full text-xs text-[#e8cf94]">
               <ShieldCheck className="w-4 h-4 text-[#c8a566]" />

@@ -22,80 +22,80 @@ import { ConstructionEstimator } from "@/components/ConstructionEstimator";
 export const dynamic = "force-dynamic";
 
 const STATS = [
-  { value: "42+", label: "Completed Developments", detail: "Residential & Commercial" },
-  { value: "1.8M+", label: "Sq Ft Built & Delivered", detail: "Zero structural defects" },
-  { value: "PKR 14B+", label: "Verified Asset Volume", detail: "Across Twin Cities & Lahore" },
-  { value: "99.2%", label: "On-Schedule Handover", detail: "PEC-certified supervision" },
+  { value: "2 Flagships", label: "Jannat Tower 1 & 2", detail: "Prime Location, NTR1 Karachi" },
+  { value: "All Types", label: "Sale, Purchase & Rent", detail: "Plots, Flats, Houses, Villas & Shops" },
+  { value: "100%", label: "Karachi Market Focus", detail: "NTR1, Scheme 33, DHA & M-9" },
+  { value: "99.2%", label: "On-Schedule Delivery", detail: "SBCA & PEC-aligned supervision" },
 ];
 
 const DIVISIONS = [
   {
+    icon: Landmark,
+    title: "Jannat Tower 1 & 2 (NTR1)",
+    desc: "Our primary flagship residential & commercial towers at the prime location of NTR1, Karachi — offering modern apartments and high-footfall shops.",
+    href: "/projects",
+    cta: "Explore Flagship Towers",
+  },
+  {
     icon: KeyRound,
-    title: "Luxury Brokerage & Acquisition",
-    desc: "Direct-title villas, CDA/DHA residential plots, and high-yield commercial suites vetted through 28-point legal due diligence.",
+    title: "Sale, Purchase & Rent",
+    desc: "Complete Karachi brokerage for plots, apartments, houses, villas, bungalows, commercial shops, and farmhouses with verified documentation.",
     href: "/properties",
-    cta: "Explore Listings",
+    cta: "Browse Karachi Listings",
   },
   {
     icon: HardHat,
-    title: "Turnkey Construction & Contracting",
-    desc: "End-to-end grey structure and designer turnkey builds featuring Grade-60 steel, daily civil engineer logs, and fixed BOQ pricing.",
+    title: "Turnkey Construction",
+    desc: "Grey structure and turnkey construction for 120–500 Sq Yds houses, bungalows, commercial plazas, and towers with fixed BOQ pricing.",
     href: "/construction",
     cta: "Calculate Build Cost",
   },
   {
     icon: Compass,
-    title: "Architecture & 3D BIM Studio",
-    desc: "Climate-responsive elevations, structural seismic modeling, bespoke interior joinery, and smart KNX automation engineering.",
-    href: "/projects",
-    cta: "View Portfolio",
-  },
-  {
-    icon: Landmark,
-    title: "Commercial & Joint Ventures",
-    desc: "Feasibility structuring, multi-story commercial towers, and managed rental desks tailored for institutional and overseas investors.",
+    title: "Design & Investment Advisory",
+    desc: "Architectural planning, rental yield guidance, and secure file verification for Karachi families and overseas investors.",
     href: "/contact",
-    cta: "Partner With FRC",
+    cta: "Speak With FRC",
   },
 ];
 
 const PILLARS = [
   {
     title: "100% Title & NOC Transparency",
-    desc: "Every property undergoes independent CDA, RDA, DHA, or Bahria Town record verification before listing.",
+    desc: "Every Karachi property undergoes thorough SBCA, MDA, KDA, or DHA record verification before listing or booking.",
   },
   {
     title: "10-Year Structural Warranty",
-    desc: "Concrete cube-crushing tests, termite barriers, and third-party steel certifications back every FRC structure.",
+    desc: "Concrete cube-crushing tests, termite barriers, and Grade-60 steel certifications back every FRC structure.",
   },
   {
     title: "Locked Bill of Quantities",
     desc: "Milestone-linked contracts protect clients from hidden material markups and surprise change orders.",
   },
   {
-    title: "Weekly Drone & Site Reports",
-    desc: "Local and overseas clients receive timestamped engineering checklists and HD progress walkthroughs.",
+    title: "End-to-End Sale, Purchase & Rent",
+    desc: "From booking a shop in Jannat Tower 1 & 2 to renting a bungalow or buying a farmhouse, one trusted desk handles it all.",
   },
 ];
 
 const TESTIMONIALS = [
   {
     quote:
-      "Faizan Real Estate & Construction delivered our 1-Kanal DHA Phase 2 residence two weeks ahead of schedule. Their transparency on steel tonnage and stone sourcing was unmatched.",
-    author: "Brig. (R) Kamran Siddiqui",
-    role: "Custom Turnkey Client, Islamabad",
+      "Booked a 3-bed apartment and a ground-floor shop in Jannat Tower 1 at NTR1. Faizan Real Estate & Construction guided us transparently on every milestone and document.",
+    author: "Muhammad Kamran Siddiqui",
+    role: "Jannat Tower 1 Investor, Karachi",
   },
   {
     quote:
-      "As an overseas investor in Dubai, I needed a firm I could trust blindly for both acquisition and rental yield. FRC handled CDA transfer and corporate leasing seamlessly.",
-    author: "Dr. Ayesha & Tariq Khan",
-    role: "Meridian Corporate Tower Investors",
+      "We worked with FRC for both purchasing our Gold Block plot in NTR1 and renting out our family bungalow in Karachi. Fast, honest, and completely reliable.",
+    author: "Tariq & Ayesha Khan",
+    role: "Karachi Homeowners & Investors",
   },
   {
     quote:
-      "Their glass-curtain commercial build in Blue Area passed every structural and fire-safety audit on the very first inspection. Truly institutional-grade engineering.",
+      "Their construction quality on Jannat Tower 2 and our turnkey villa in NTR1 reflects real engineering discipline — clean materials and timely site progress.",
     author: "Salman Raza",
-    role: "Director, Al-Noor Holdings",
+    role: "Commercial Shop Owner, NTR1 Karachi",
   },
 ];
 
@@ -129,19 +129,20 @@ export default async function HomePage() {
             <div className="lg:col-span-7 space-y-7">
               <div className="inline-flex items-center gap-2.5 glass-panel px-4 py-2 rounded-full text-xs font-semibold text-[#e8cf94]">
                 <Sparkles className="w-4 h-4 text-[#c8a566]" />
-                <span>Islamabad &bull; Rawalpindi &bull; Lahore</span>
+                <span>Karachi Exclusive &bull; Primary Projects: Jannat Tower 1 &amp; 2 (NTR1)</span>
               </div>
 
               <h1 className="font-[family-name:var(--font-cormorant)] text-4xl sm:text-6xl lg:text-7xl font-bold text-[#f7f4eb] leading-[1.06] tracking-tight">
-                Crafting Iconic{" "}
-                <span className="gold-text">Residences</span> &amp; Enduring{" "}
-                <span className="gold-text">Structures</span>
+                Karachi&apos;s Trusted{" "}
+                <span className="gold-text">Real Estate</span> &amp;{" "}
+                <span className="gold-text">Construction</span> Partner
               </h1>
 
               <p className="text-base sm:text-lg text-[#d8d2c3] leading-relaxed max-w-2xl">
                 <strong className="text-[#f7f4eb]">Faizan Real Estate &amp; Construction (FRC)</strong>{" "}
-                unites verified luxury property advisory with PEC-certified architectural construction —
-                turning prime land into generational landmarks.
+                deals exclusively in Karachi across sale, purchase, and rent of plots, apartments, houses,
+                villas, bungalows, shops, and farmhouses — led by our flagship developments{" "}
+                <strong className="text-[#e8cf94]">Jannat Tower 1 &amp; Jannat Tower 2</strong> at NTR1.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -167,16 +168,16 @@ export default async function HomePage() {
                 className="glass-panel rounded-3xl p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center max-w-2xl"
               >
                 <div className="sm:col-span-4">
-                  <label htmlFor="hero-city" className="sr-only">City</label>
+                  <label htmlFor="hero-status" className="sr-only">Listing Type</label>
                   <select
-                    id="hero-city"
-                    name="city"
+                    id="hero-status"
+                    name="status"
                     className="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm"
                   >
-                    <option value="All">All Cities</option>
-                    <option value="Islamabad">Islamabad</option>
-                    <option value="Rawalpindi">Rawalpindi</option>
-                    <option value="Lahore">Lahore</option>
+                    <option value="All">Karachi — All Deals</option>
+                    <option value="Booking Open">Booking Open (NTR1)</option>
+                    <option value="Ready to Move">Ready to Move</option>
+                    <option value="For Sale / Rent">For Sale / Rent</option>
                   </select>
                 </div>
                 <div className="sm:col-span-5">
@@ -187,10 +188,12 @@ export default async function HomePage() {
                     className="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm"
                   >
                     <option value="All">All Property Types</option>
-                    <option value="Residential Villa">Residential Villas</option>
-                    <option value="Luxury Apartment">Luxury Apartments</option>
-                    <option value="Commercial Plaza">Commercial Plazas</option>
-                    <option value="Prime Plot">Prime Plots</option>
+                    <option value="Apartment">Apartments</option>
+                    <option value="Commercial Shop">Commercial Shops</option>
+                    <option value="Villa">Houses &amp; Villas</option>
+                    <option value="Bungalow">Bungalows</option>
+                    <option value="Plot">Plots</option>
+                    <option value="Farmhouse">Farmhouses</option>
                   </select>
                 </div>
                 <div className="sm:col-span-3">
@@ -209,8 +212,8 @@ export default async function HomePage() {
               <div className="glass-panel rounded-[2rem] p-5 sm:p-6 space-y-5 relative">
                 <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden border border-[#c8a566]/30">
                   <Image
-                    src="/images/hero-villa.png"
-                    alt="FRC Sovereign Villa Twilight Showcase"
+                    src="/images/property-commercial.png"
+                    alt="Jannat Tower 1 & 2 Prime NTR1 Karachi"
                     fill
                     className="object-cover"
                   />
@@ -226,51 +229,51 @@ export default async function HomePage() {
                       />
                     </div>
                     <div className="text-[#0c2b4a] leading-tight">
-                      <p className="text-[11px] font-extrabold tracking-wide">FRC CERTIFIED</p>
-                      <p className="text-[9px] font-semibold text-[#8b6c39]">10-YR WARRANTY</p>
+                      <p className="text-[11px] font-extrabold tracking-wide">PRIMARY PROJECT</p>
+                      <p className="text-[9px] font-semibold text-[#8b6c39]">NTR1 KARACHI</p>
                     </div>
                   </div>
 
                   <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between">
                     <div>
                       <span className="text-[10px] uppercase tracking-[0.2em] text-[#e8cf94] font-bold">
-                        Flagship Listing
+                        Apartments &amp; Shops
                       </span>
                       <p className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#f7f4eb]">
-                        FRC Sovereign Villa
+                        Jannat Tower 1 &amp; 2
                       </p>
                     </div>
                     <span className="glass-nav px-3 py-1.5 rounded-xl text-xs font-bold text-[#e8cf94]">
-                      PKR 12.50 Cr
+                      Booking Open
                     </span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 text-center">
                   <div className="glass-subtle rounded-2xl p-3">
-                    <p className="text-lg font-bold text-[#e8cf94]">1 Kanal</p>
-                    <p className="text-[11px] text-[#b9c3cf]">DHA Phase 2</p>
+                    <p className="text-lg font-bold text-[#e8cf94]">NTR1</p>
+                    <p className="text-[11px] text-[#b9c3cf]">Prime Location</p>
                   </div>
                   <div className="glass-subtle rounded-2xl p-3">
-                    <p className="text-lg font-bold text-[#e8cf94]">4,850</p>
-                    <p className="text-[11px] text-[#b9c3cf]">Covered Sq Ft</p>
+                    <p className="text-lg font-bold text-[#e8cf94]">2 &amp; 3 Bed</p>
+                    <p className="text-[11px] text-[#b9c3cf]">Apartments</p>
                   </div>
                   <div className="glass-subtle rounded-2xl p-3">
-                    <p className="text-lg font-bold text-[#e8cf94]">5 Beds</p>
-                    <p className="text-[11px] text-[#b9c3cf]">Smart KNX</p>
+                    <p className="text-lg font-bold text-[#e8cf94]">Shops</p>
+                    <p className="text-[11px] text-[#b9c3cf]">Ground &amp; Mezz</p>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between pt-1">
                   <div className="flex items-center gap-2 text-xs text-[#d8d2c3]">
                     <ShieldCheck className="w-4 h-4 text-[#c8a566]" />
-                    <span>DHA Completion Certified</span>
+                    <span>SBCA &amp; MDA Approved</span>
                   </div>
                   <Link
-                    href="/properties/frc-sovereign-villa-dha-2"
+                    href="/properties/jannat-tower-1-apartments-ntr1"
                     className="text-xs font-bold text-[#e8cf94] hover:underline inline-flex items-center gap-1"
                   >
-                    Inspect Villa <ArrowRight className="w-3.5 h-3.5" />
+                    Inspect Jannat Tower <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>

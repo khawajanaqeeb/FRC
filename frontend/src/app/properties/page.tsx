@@ -5,37 +5,37 @@ import { PropertiesExplorer } from "@/components/PropertiesExplorer";
 import { SectionHeading } from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
-  title: "Properties Catalog",
+  title: "Karachi Properties Catalog",
   description:
-    "Browse verified luxury villas, smart apartments, commercial plazas, and prime plots from Faizan Real Estate & Construction.",
+    "Sale, purchase, and rent of plots, apartments, houses, villas, bungalows, shops, and farmhouses in Karachi — featuring Jannat Tower 1 & Jannat Tower 2 at NTR1.",
 };
 
 export const dynamic = "force-dynamic";
 
 interface PropertiesPageProps {
-  searchParams: Promise<{ category?: string; city?: string }>;
+  searchParams: Promise<{ category?: string; status?: string }>;
 }
 
 export default async function PropertiesPage({ searchParams }: PropertiesPageProps) {
   const params = await searchParams;
   const initialProperties = await fetchProperties({
     category: params.category,
-    city: params.city,
+    status: params.status,
   }).catch(() => FALLBACK_PROPERTIES);
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
       <SectionHeading
-        eyebrow="Verified Inventory"
-        title="Curated Real Estate"
-        highlight="Opportunities"
-        description="Every residential villa, commercial floor, and land parcel offered by Faizan Real Estate & Construction carries transparent title verification and milestone clarity."
+        eyebrow="Karachi Real Estate"
+        title="Sale, Purchase &amp; Rent"
+        highlight="Across Karachi"
+        description="Explore apartments and commercial shops in Jannat Tower 1 & Jannat Tower 2 (NTR1), along with verified plots, houses, villas, bungalows, and farmhouses across Karachi."
       />
 
       <PropertiesExplorer
         initialProperties={initialProperties}
         initialCategory={params.category || "All"}
-        initialCity={params.city || "All"}
+        initialStatus={params.status || "All"}
       />
     </div>
   );

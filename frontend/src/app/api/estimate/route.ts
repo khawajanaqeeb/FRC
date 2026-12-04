@@ -15,9 +15,9 @@ const ALLOWED_FLOORS = new Set<EstimateRequest["floors"]>([
   "basement_plus_2",
 ]);
 const ALLOWED_CITIES = new Set<EstimateRequest["city"]>([
-  "Islamabad",
-  "Rawalpindi",
-  "Lahore",
+  "Karachi — NTR1 / Scheme 33",
+  "Karachi — DHA / Clifton",
+  "Karachi — Bahria / M-9",
 ]);
 
 export async function POST(request: NextRequest) {
@@ -42,7 +42,9 @@ export async function POST(request: NextRequest) {
   const floors: EstimateRequest["floors"] =
     body.floors && ALLOWED_FLOORS.has(body.floors) ? body.floors : "2";
   const city: EstimateRequest["city"] =
-    body.city && ALLOWED_CITIES.has(body.city) ? body.city : "Islamabad";
+    body.city && ALLOWED_CITIES.has(body.city)
+      ? body.city
+      : "Karachi — NTR1 / Scheme 33";
 
   const estimate = computeLocalEstimate({
     area_sqft: areaSqft,

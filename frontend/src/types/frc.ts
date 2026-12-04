@@ -54,10 +54,11 @@ export interface InquiryPayload {
   email: string;
   phone: string;
   service_type:
-    | "Property Purchase"
+    | "Jannat Tower 1 & 2 Booking"
+    | "Property Sale / Purchase"
+    | "Property Rent / Lease"
     | "Custom Home Construction"
     | "Commercial Development"
-    | "Architectural & Interior Design"
     | "Site Visit Request"
     | "Investment Advisory";
   property_slug?: string;
@@ -80,7 +81,10 @@ export interface EstimateRequest {
     | "turnkey_luxury"
     | "commercial_shell";
   floors: "1" | "2" | "3" | "basement_plus_2";
-  city: "Islamabad" | "Rawalpindi" | "Lahore";
+  city:
+    | "Karachi — NTR1 / Scheme 33"
+    | "Karachi — DHA / Clifton"
+    | "Karachi — Bahria / M-9";
   include_basement: boolean;
 }
 

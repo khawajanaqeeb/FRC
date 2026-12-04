@@ -60,10 +60,11 @@ class InquiryCreate(BaseModel):
     email: EmailStr
     phone: str = Field(..., min_length=7, max_length=32)
     service_type: Literal[
-        "Property Purchase",
+        "Jannat Tower 1 & 2 Booking",
+        "Property Sale / Purchase",
+        "Property Rent / Lease",
         "Custom Home Construction",
         "Commercial Development",
-        "Architectural & Interior Design",
         "Site Visit Request",
         "Investment Advisory",
     ]
@@ -96,7 +97,11 @@ class EstimateRequest(BaseModel):
         "commercial_shell",
     ]
     floors: Literal["1", "2", "3", "basement_plus_2"] = "2"
-    city: Literal["Islamabad", "Rawalpindi", "Lahore"] = "Islamabad"
+    city: Literal[
+        "Karachi — NTR1 / Scheme 33",
+        "Karachi — DHA / Clifton",
+        "Karachi — Bahria / M-9",
+    ] = "Karachi — NTR1 / Scheme 33"
     include_basement: bool = False
 
 
