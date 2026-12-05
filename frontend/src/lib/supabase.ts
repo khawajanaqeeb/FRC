@@ -1,15 +1,26 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { ConstructionProject, PaymentMilestone, Property } from "@/types/frc";
 
+function normalizeSupabaseUrl(rawUrl?: string): string | null {
+  if (!rawUrl) return null;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    return `${parsed.protocol}//${parsed.host}`;
+  } catch {
+    return rawUrl.trim().replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, "") || null;
+  }
+}
+
 export function isSupabaseConfigured(): boolean {
   return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL) &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   );
 }
 
 export function getSupabaseAnonClient(): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
   if (!url || !anonKey) return null;
 
   return createClient(url, anonKey, {
@@ -23,9 +34,10 @@ export function getSupabaseAnonClient(): SupabaseClient | null {
  * falls back to NEXT_PUBLIC_SUPABASE_ANON_KEY.
  */
 export function getSupabaseServerClient(): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const key = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  )?.trim();
   if (!url || !key) return null;
 
   return createClient(url, key, {
@@ -83,5 +95,6 @@ export function mapProjectRow(row: Record<string, unknown>): ConstructionProject
     image_url: String(row.image_url),
     brochure_url: row.brochure_url ? String(row.brochure_url) : null,
     pamphlets: Array.isArray(row.pamphlets) ? (row.pamphlets as string[]) : [],
+    videos: Array.isArray(row.videos) ? (row.videos as string[]) : [],
   };
 }

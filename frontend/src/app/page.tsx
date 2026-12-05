@@ -22,19 +22,19 @@ import { ConstructionEstimator } from "@/components/ConstructionEstimator";
 export const dynamic = "force-dynamic";
 
 const STATS = [
-  { value: "2 Flagships", label: "Jannat Tower 1 & 2", detail: "Prime Location, NTR1 Karachi" },
+  { value: "12 Projects", label: "Active Karachi Portfolio", detail: "Malls, Apartments, Shops & Plots" },
   { value: "All Types", label: "Sale, Purchase & Rent", detail: "Plots, Flats, Houses, Villas & Shops" },
-  { value: "100%", label: "Karachi Market Focus", detail: "NTR1, Scheme 33, DHA & M-9" },
-  { value: "99.2%", label: "On-Schedule Delivery", detail: "SBCA & PEC-aligned supervision" },
+  { value: "100%", label: "Karachi Market Focus", detail: "NTR, North Town & Prime Corridors" },
+  { value: "99.2%", label: "Trusted Delivery", detail: "Transparent booking & clear files" },
 ];
 
 const DIVISIONS = [
   {
     icon: Landmark,
-    title: "Jannat Tower 1 & 2 (NTR1)",
-    desc: "Our primary flagship residential & commercial towers at the prime location of NTR1, Karachi — offering modern apartments and high-footfall shops.",
+    title: "Malls & Residencies",
+    desc: "Mega Mall & Residency 3, North Town Mall, Mega Bazar, Dubai Mall, Star Mall, Chase Mall, and City Center (NTR Phase 3).",
     href: "/projects",
-    cta: "Explore Flagship Towers",
+    cta: "Explore All 12 Projects",
   },
   {
     icon: KeyRound,
@@ -129,7 +129,7 @@ export default async function HomePage() {
             <div className="lg:col-span-7 space-y-7">
               <div className="inline-flex items-center gap-2.5 glass-panel px-4 py-2 rounded-full text-xs font-semibold text-[#e8cf94]">
                 <Sparkles className="w-4 h-4 text-[#c8a566]" />
-                <span>Karachi Exclusive &bull; Primary Projects: Jannat Tower 1 &amp; 2 (NTR1)</span>
+                <span>Karachi Exclusive &bull; 12 Active Malls, Residencies &amp; Plot Projects</span>
               </div>
 
               <h1 className="font-[family-name:var(--font-cormorant)] text-4xl sm:text-6xl lg:text-7xl font-bold text-[#f7f4eb] leading-[1.06] tracking-tight">
@@ -141,8 +141,8 @@ export default async function HomePage() {
               <p className="text-base sm:text-lg text-[#d8d2c3] leading-relaxed max-w-2xl">
                 <strong className="text-[#f7f4eb]">Faizan Real Estate &amp; Construction (FRC)</strong>{" "}
                 deals exclusively in Karachi across sale, purchase, and rent of plots, apartments, houses,
-                villas, bungalows, shops, and farmhouses — led by our flagship developments{" "}
-                <strong className="text-[#e8cf94]">Jannat Tower 1 &amp; Jannat Tower 2</strong> at NTR1.
+                villas, bungalows, shops, and farmhouses — featuring{" "}
+                <strong className="text-[#e8cf94]">Mega Mall &amp; Residency 3, North Town Mall, Titanium Block &amp; City Center (NTR Phase 3)</strong>.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -237,10 +237,10 @@ export default async function HomePage() {
                   <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between">
                     <div>
                       <span className="text-[10px] uppercase tracking-[0.2em] text-[#e8cf94] font-bold">
-                        Apartments &amp; Shops
+                        Apartments From Rs. 30 Lac
                       </span>
                       <p className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#f7f4eb]">
-                        Jannat Tower 1 &amp; 2
+                        Mega Mall &amp; Residency 3
                       </p>
                     </div>
                     <span className="glass-nav px-3 py-1.5 rounded-xl text-xs font-bold text-[#e8cf94]">
@@ -251,29 +251,29 @@ export default async function HomePage() {
 
                 <div className="grid grid-cols-3 gap-3 text-center">
                   <div className="glass-subtle rounded-2xl p-3">
-                    <p className="text-lg font-bold text-[#e8cf94]">NTR1</p>
-                    <p className="text-[11px] text-[#b9c3cf]">Prime Location</p>
+                    <p className="text-lg font-bold text-[#e8cf94]">30 Lac</p>
+                    <p className="text-[11px] text-[#b9c3cf]">1 Bed Lounge</p>
                   </div>
                   <div className="glass-subtle rounded-2xl p-3">
-                    <p className="text-lg font-bold text-[#e8cf94]">2 &amp; 3 Bed</p>
-                    <p className="text-[11px] text-[#b9c3cf]">Apartments</p>
+                    <p className="text-lg font-bold text-[#e8cf94]">38 Lac</p>
+                    <p className="text-[11px] text-[#b9c3cf]">2 Bed Lounge</p>
                   </div>
                   <div className="glass-subtle rounded-2xl p-3">
-                    <p className="text-lg font-bold text-[#e8cf94]">Shops</p>
-                    <p className="text-[11px] text-[#b9c3cf]">Ground &amp; Mezz</p>
+                    <p className="text-lg font-bold text-[#e8cf94]">52 Lac</p>
+                    <p className="text-[11px] text-[#b9c3cf]">2 Bed DD</p>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between pt-1">
                   <div className="flex items-center gap-2 text-xs text-[#d8d2c3]">
                     <ShieldCheck className="w-4 h-4 text-[#c8a566]" />
-                    <span>SBCA &amp; MDA Approved</span>
+                    <span>Karachi Verified Project</span>
                   </div>
                   <Link
-                    href="/properties/jannat-tower-1-apartments-ntr1"
+                    href="/properties/mega-mall-residency-3"
                     className="text-xs font-bold text-[#e8cf94] hover:underline inline-flex items-center gap-1"
                   >
-                    Inspect Jannat Tower <ArrowRight className="w-3.5 h-3.5" />
+                    Inspect Project <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>

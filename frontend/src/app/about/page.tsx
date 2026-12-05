@@ -24,14 +24,9 @@ const LEADERSHIP = [
     bio: "Leading Karachi real estate sales, rentals, land structuring, and flagship developments including Jannat Tower 1 & 2 at NTR1.",
   },
   {
-    name: "Engr. Tariq Javed, PE",
-    role: "Director of Structural Engineering",
-    bio: "MS Structural Engineering; oversees seismic design, concrete QA testing, and multi-basement shoring operations.",
-  },
-  {
-    name: "Ar. Sanaullah Malik",
-    role: "Principal Architect & BIM Lead",
-    bio: "Specializes in contemporary warm minimalism, passive daylighting, and luxury hospitality-grade interiors.",
+    name: "Khawaja Naqeeb Uddin",
+    role: "Director Operations",
+    bio: "Oversees day-to-day real estate operations, client advisory, project execution, and delivery across Jannat Tower 1 & 2 and Karachi property transactions.",
   },
 ];
 
@@ -147,7 +142,7 @@ export default function AboutPage() {
           title="Multidisciplinary"
           highlight="Leadership"
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {LEADERSHIP.map((leader) => (
             <div key={leader.name} className="glass-card rounded-3xl p-7 space-y-4">
               <div className="h-12 w-12 rounded-2xl bg-[#0c2b4a] border border-[#c8a566]/45 flex items-center justify-center text-[#e8cf94]">

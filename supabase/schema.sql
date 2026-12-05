@@ -51,12 +51,14 @@ CREATE TABLE IF NOT EXISTS public.projects (
     image_url TEXT NOT NULL,
     brochure_url TEXT,
     pamphlets JSONB NOT NULL DEFAULT '[]'::jsonb,
+    videos JSONB NOT NULL DEFAULT '[]'::jsonb,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- Safe upgrade for existing databases
 ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS brochure_url TEXT;
 ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS pamphlets JSONB NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS videos JSONB NOT NULL DEFAULT '[]'::jsonb;
 
 -- 3. Client Consultations & Site Visit Inquiries
 CREATE TABLE IF NOT EXISTS public.inquiries (
@@ -94,6 +96,13 @@ ALTER TABLE public.properties ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.inquiries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.newsletter ENABLE ROW LEVEL SECURITY;
+
+-- Ensure API roles have table & sequence privileges
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT SELECT ON public.properties, public.projects TO anon, authenticated;
+GRANT INSERT ON public.inquiries, public.newsletter TO anon, authenticated;
+GRANT ALL ON public.properties, public.projects, public.inquiries, public.newsletter TO service_role;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;
 
 -- Public catalog read access for properties & projects
 DROP POLICY IF EXISTS "Public can read properties" ON public.properties;

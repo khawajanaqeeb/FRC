@@ -55,6 +55,7 @@ class ProjectOut(BaseModel):
     image_url: str
     brochure_url: Optional[str] = None
     pamphlets: list[str] = Field(default_factory=list)
+    videos: list[str] = Field(default_factory=list)
 
 
 class InquiryCreate(BaseModel):

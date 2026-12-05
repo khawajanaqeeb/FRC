@@ -143,6 +143,7 @@ def _row_to_project(row: sqlite3.Row) -> ProjectOut:
         image_url=row["image_url"],
         brochure_url=row["brochure_url"],
         pamphlets=json.loads(row["pamphlets_json"] or "[]"),
+        videos=json.loads(row["videos_json"] or "[]"),
     )
 
 
@@ -164,6 +165,7 @@ def _sb_to_project(row: dict) -> ProjectOut:
         image_url=row["image_url"],
         brochure_url=row.get("brochure_url"),
         pamphlets=row.get("pamphlets") or [],
+        videos=row.get("videos") or [],
     )
 
 

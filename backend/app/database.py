@@ -64,7 +64,8 @@ def init_db() -> None:
                 highlights_json TEXT NOT NULL,
                 image_url TEXT NOT NULL,
                 brochure_url TEXT,
-                pamphlets_json TEXT NOT NULL DEFAULT '[]'
+                pamphlets_json TEXT NOT NULL DEFAULT '[]',
+                videos_json TEXT NOT NULL DEFAULT '[]'
             )
             """
         )
@@ -77,6 +78,8 @@ def init_db() -> None:
             conn.execute("ALTER TABLE projects ADD COLUMN brochure_url TEXT")
         if "pamphlets_json" not in existing_cols:
             conn.execute("ALTER TABLE projects ADD COLUMN pamphlets_json TEXT NOT NULL DEFAULT '[]'")
+        if "videos_json" not in existing_cols:
+            conn.execute("ALTER TABLE projects ADD COLUMN videos_json TEXT NOT NULL DEFAULT '[]'")
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS inquiries (
@@ -160,8 +163,8 @@ def seed_db() -> None:
                         slug, title, division, status, progress_percent,
                         client_type, location, built_up_area, completion_quarter,
                         budget_tier, summary, highlights_json, image_url,
-                        brochure_url, pamphlets_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        brochure_url, pamphlets_json, videos_json
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         proj["slug"],
@@ -179,6 +182,7 @@ def seed_db() -> None:
                         proj["image_url"],
                         proj.get("brochure_url"),
                         json.dumps(proj.get("pamphlets", [])),
+                        json.dumps(proj.get("videos", [])),
                     ),
                 )
         conn.commit()

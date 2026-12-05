@@ -12,6 +12,7 @@ import {
   ExternalLink,
   FileImage,
   FileText,
+  Film,
   MapPin,
   Ruler,
   X,
@@ -28,9 +29,36 @@ interface LightboxState {
   index: number;
 }
 
+interface VideoModalState {
+  title: string;
+  videos: string[];
+  index: number;
+}
+
+function getYouTubeEmbedUrl(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes("youtu.be")) {
+      const id = parsed.pathname.slice(1);
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+    if (parsed.hostname.includes("youtube.com")) {
+      const v = parsed.searchParams.get("v");
+      if (v) return `https://www.youtube.com/embed/${v}`;
+      if (parsed.pathname.startsWith("/shorts/")) {
+        return `https://www.youtube.com/embed/${parsed.pathname.split("/")[2]}`;
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
   const [statusFilter, setStatusFilter] = useState("All");
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const [videoModal, setVideoModal] = useState<VideoModalState | null>(null);
 
   const filtered = useMemo(() => {
     if (statusFilter === "All") return projects;
@@ -85,6 +113,8 @@ export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
         {filtered.map((project) => {
           const pamphlets = project.pamphlets ?? [];
           const hasPamphlets = pamphlets.length > 0;
+          const videos = project.videos ?? [];
+          const hasVideos = videos.length > 0;
 
           return (
             <article key={project.slug} className="glass-card rounded-3xl overflow-hidden flex flex-col">
@@ -182,6 +212,18 @@ export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
                         >
                           <FileImage className="w-3.5 h-3.5" />
                           View Pamphlet{pamphlets.length > 1 ? `s (${pamphlets.length})` : ""}
+                        </button>
+                      )}
+                      {hasVideos && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setVideoModal({ title: project.title, videos, index: 0 })
+                          }
+                          className="btn-glass px-4 py-2 rounded-xl text-xs uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Film className="w-3.5 h-3.5 text-[#c8a566]" />
+                          Watch Video{videos.length > 1 ? `s (${videos.length})` : ""}
                         </button>
                       )}
                       {project.brochure_url && (
@@ -307,6 +349,102 @@ export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
                 </>
               )}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Video Player Modal */}
+      {videoModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${videoModal.title} Video Player`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#030b16]/90 backdrop-blur-xl p-4 sm:p-6"
+          onClick={() => setVideoModal(null)}
+        >
+          <div
+            className="glass-panel rounded-3xl max-w-4xl w-full flex flex-col overflow-hidden border-[#e8cf94]/40"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-white/10">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e8cf94]">
+                  Project Video{" "}
+                  {videoModal.videos.length > 1
+                    ? `(${videoModal.index + 1} / ${videoModal.videos.length})`
+                    : ""}
+                </p>
+                <h3 className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#f7f4eb]">
+                  {videoModal.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Close video player"
+                onClick={() => setVideoModal(null)}
+                className="glass-subtle p-2 rounded-xl text-[#f7f4eb] hover:border-[#c8a566]/60 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="bg-black p-3 sm:p-4 flex items-center justify-center">
+              {(() => {
+                const currentUrl = videoModal.videos[videoModal.index];
+                const ytEmbed = getYouTubeEmbedUrl(currentUrl);
+                if (ytEmbed) {
+                  return (
+                    <iframe
+                      src={ytEmbed}
+                      title={videoModal.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full aspect-video rounded-xl"
+                    />
+                  );
+                }
+                return (
+                  <video
+                    key={currentUrl}
+                    src={currentUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full max-h-[70vh] rounded-xl"
+                  />
+                );
+              })()}
+            </div>
+            {videoModal.videos.length > 1 && (
+              <div className="flex items-center justify-center gap-3 px-5 py-3 border-t border-white/10">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setVideoModal((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            index: (prev.index - 1 + prev.videos.length) % prev.videos.length,
+                          }
+                        : null,
+                    )
+                  }
+                  className="btn-glass px-4 py-1.5 rounded-xl text-xs cursor-pointer"
+                >
+                  Previous Video
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setVideoModal((prev) =>
+                      prev ? { ...prev, index: (prev.index + 1) % prev.videos.length } : null,
+                    )
+                  }
+                  className="btn-gold px-4 py-1.5 rounded-xl text-xs cursor-pointer"
+                >
+                  Next Video
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
