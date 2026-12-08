@@ -82,12 +82,31 @@ CREATE TABLE IF NOT EXISTS public.newsletter (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- 5. Internal Real Estate Inventory Register (Admin Dashboard Only)
+CREATE TABLE IF NOT EXISTS public.inventory (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    project TEXT NOT NULL,
+    property_type TEXT NOT NULL CHECK (property_type IN ('Flat', 'Shop', 'Plot', 'Villa', 'Farm House')),
+    floor TEXT NOT NULL DEFAULT '',
+    accommodation TEXT NOT NULL DEFAULT '',
+    size TEXT NOT NULL DEFAULT '',
+    bottom_price TEXT NOT NULL DEFAULT '',
+    sale_price TEXT NOT NULL DEFAULT '',
+    transfer_type TEXT NOT NULL CHECK (transfer_type IN ('With Transfer', 'Without Transfer')),
+    development_amount TEXT NOT NULL DEFAULT '',
+    contact_person TEXT NOT NULL DEFAULT '',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- Helpful Indexes
 CREATE INDEX IF NOT EXISTS idx_properties_city ON public.properties (city);
 CREATE INDEX IF NOT EXISTS idx_properties_category ON public.properties (category);
 CREATE INDEX IF NOT EXISTS idx_properties_featured ON public.properties (featured DESC, id ASC);
 CREATE INDEX IF NOT EXISTS idx_projects_status ON public.projects (status);
 CREATE INDEX IF NOT EXISTS idx_inquiries_created_at ON public.inquiries (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_inventory_project ON public.inventory (project);
+CREATE INDEX IF NOT EXISTS idx_inventory_type ON public.inventory (property_type);
 
 -- ============================================================================
 -- Row Level Security (RLS) Policies
@@ -96,12 +115,13 @@ ALTER TABLE public.properties ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.inquiries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.newsletter ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.inventory ENABLE ROW LEVEL SECURITY;
 
 -- Ensure API roles have table & sequence privileges
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 GRANT SELECT ON public.properties, public.projects TO anon, authenticated;
 GRANT INSERT ON public.inquiries, public.newsletter TO anon, authenticated;
-GRANT ALL ON public.properties, public.projects, public.inquiries, public.newsletter TO service_role;
+GRANT ALL ON public.properties, public.projects, public.inquiries, public.newsletter, public.inventory TO service_role;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;
 
 -- Public catalog read access for properties & projects

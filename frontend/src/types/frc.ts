@@ -52,6 +52,25 @@ export interface ConstructionProject {
   videos?: string[];
 }
 
+export type InventoryPropertyType = "Flat" | "Shop" | "Plot" | "Villa" | "Farm House";
+export type InventoryTransferType = "With Transfer" | "Without Transfer";
+
+export interface InventoryItem {
+  id: number;
+  project: string;
+  property_type: InventoryPropertyType;
+  floor: string;
+  accommodation: string;
+  size: string;
+  bottom_price: string;
+  sale_price: string;
+  transfer_type: InventoryTransferType;
+  development_amount: string;
+  contact_person: string;
+  created_at: string;
+  updated_at?: string;
+}
+
 export interface InquiryPayload {
   full_name: string;
   email: string;

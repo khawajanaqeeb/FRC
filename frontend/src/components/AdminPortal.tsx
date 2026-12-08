@@ -12,10 +12,12 @@ import {
   Lock,
   Plus,
   Save,
+  Table2,
   Trash2,
   Upload,
   X,
 } from "lucide-react";
+import { InventoryManager } from "@/components/InventoryManager";
 import type { ConstructionProject } from "@/types/frc";
 
 interface DraftProject {
@@ -84,6 +86,7 @@ export function AdminPortal() {
   const [loadingList, setLoadingList] = useState(false);
 
   const [projects, setProjects] = useState<ConstructionProject[]>([]);
+  const [activeTab, setActiveTab] = useState<"projects" | "inventory">("projects");
   const [draft, setDraft] = useState<DraftProject>(EMPTY_DRAFT);
   const [videoUrlInput, setVideoUrlInput] = useState("");
   const [saving, setSaving] = useState(false);
@@ -317,32 +320,62 @@ export function AdminPortal() {
       <div className="glass-panel rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e8cf94]">
-            Live Supabase CMS
+            Live Supabase Admin Dashboard
           </p>
           <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl font-bold text-[#f7f4eb]">
-            Manage Projects, Photos, Pamphlets &amp; Videos
+            {activeTab === "projects"
+              ? "Manage Projects, Photos, Pamphlets & Videos"
+              : "Real Estate Inventory Register & Sheet"}
           </h1>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
-            onClick={() => {
-              setDraft(EMPTY_DRAFT);
-              setFeedback(null);
-            }}
-            className="btn-gold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
+            onClick={() => setActiveTab("projects")}
+            className={`px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider font-bold inline-flex items-center gap-1.5 cursor-pointer ${
+              activeTab === "projects" ? "btn-gold" : "btn-glass"
+            }`}
           >
-            <Plus className="w-4 h-4" /> New Project
+            <FileImage className="w-3.5 h-3.5" /> Projects &amp; Media
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("inventory")}
+            className={`px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider font-bold inline-flex items-center gap-1.5 cursor-pointer ${
+              activeTab === "inventory" ? "btn-gold" : "btn-glass"
+            }`}
+          >
+            <Table2 className="w-3.5 h-3.5" /> Inventory Sheet
+          </button>
+          {activeTab === "projects" && (
+            <button
+              type="button"
+              onClick={() => {
+                setDraft(EMPTY_DRAFT);
+                setFeedback(null);
+              }}
+              className="btn-glass px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Plus className="w-4 h-4 text-[#c8a566]" /> New Project
+            </button>
+          )}
           <Link
             href="/projects"
             target="_blank"
-            className="btn-glass px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider inline-flex items-center gap-1.5"
+            className="btn-glass px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider inline-flex items-center gap-1.5"
           >
             View Live Site <ExternalLink className="w-3.5 h-3.5 text-[#c8a566]" />
           </Link>
         </div>
       </div>
+
+      {activeTab === "inventory" ? (
+        <InventoryManager
+          passcode={passcode}
+          projectSuggestions={projects.map((p) => p.title)}
+        />
+      ) : (
+        <>
 
       {feedback && (
         <div
@@ -693,6 +726,8 @@ export function AdminPortal() {
           </button>
         </form>
       </div>
+        </>
+      )}
     </div>
   );
 }
