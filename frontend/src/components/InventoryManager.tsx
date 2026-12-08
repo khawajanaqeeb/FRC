@@ -18,6 +18,7 @@ import {
 import type {
   InventoryItem,
   InventoryPropertyType,
+  InventoryPurpose,
   InventoryTransferType,
 } from "@/types/frc";
 
@@ -29,16 +30,20 @@ interface InventoryManagerProps {
 interface InventoryDraft {
   id: number | null;
   project: string;
+  purpose: InventoryPurpose;
   property_type: InventoryPropertyType;
   floor: string;
   accommodation: string;
   size: string;
   bottom_price: string;
   sale_price: string;
+  rent_amount: string;
   transfer_type: InventoryTransferType;
   development_amount: string;
   contact_person: string;
 }
+
+const PURPOSES: InventoryPurpose[] = ["Sale", "Rent"];
 
 const PROPERTY_TYPES: InventoryPropertyType[] = [
   "Flat",
@@ -56,12 +61,14 @@ const TRANSFER_TYPES: InventoryTransferType[] = [
 const EMPTY_DRAFT: InventoryDraft = {
   id: null,
   project: "",
+  purpose: "Sale",
   property_type: "Flat",
   floor: "",
   accommodation: "",
   size: "",
   bottom_price: "",
   sale_price: "",
+  rent_amount: "",
   transfer_type: "With Transfer",
   development_amount: "",
   contact_person: "",
@@ -86,6 +93,7 @@ export function InventoryManager({
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   const [search, setSearch] = useState("");
+  const [purposeFilter, setPurposeFilter] = useState<string>("All");
   const [typeFilter, setTypeFilter] = useState<string>("All");
   const [transferFilter, setTransferFilter] = useState<string>("All");
 
@@ -148,17 +156,20 @@ export function InventoryManager({
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return items.filter((row) => {
+      if (purposeFilter !== "All" && (row.purpose || "Sale") !== purposeFilter) return false;
       if (typeFilter !== "All" && row.property_type !== typeFilter) return false;
       if (transferFilter !== "All" && row.transfer_type !== transferFilter) return false;
       if (q) {
         const hay = [
           row.project,
+          row.purpose,
           row.property_type,
           row.floor,
           row.accommodation,
           row.size,
           row.bottom_price,
           row.sale_price,
+          row.rent_amount,
           row.transfer_type,
           row.development_amount,
           row.contact_person,
@@ -169,7 +180,7 @@ export function InventoryManager({
       }
       return true;
     });
-  }, [items, search, typeFilter, transferFilter]);
+  }, [items, search, purposeFilter, typeFilter, transferFilter]);
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
@@ -236,12 +247,14 @@ export function InventoryManager({
     const headers = [
       "S.No",
       "Project",
+      "Purpose",
       "Type",
       "Floor",
       "Accommodation",
       "Size",
       "Bottom",
       "Sale Price",
+      "Rent",
       "Transfer",
       "Development Amount",
       "Contact Person",
@@ -249,12 +262,14 @@ export function InventoryManager({
     const rows = filtered.map((row, idx) => [
       idx + 1,
       row.project,
+      row.purpose || "Sale",
       row.property_type,
       row.floor,
       row.accommodation,
       row.size,
       row.bottom_price,
       row.sale_price,
+      row.rent_amount || "",
       row.transfer_type,
       row.development_amount,
       row.contact_person,
@@ -331,6 +346,26 @@ export function InventoryManager({
               placeholder="Select or type project name"
               className="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm"
             />
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="inv-purpose" className="text-xs font-semibold text-[#e8cf94] block">
+              Purpose *
+            </label>
+            <select
+              id="inv-purpose"
+              value={draft.purpose}
+              onChange={(e) =>
+                setDraft({ ...draft, purpose: e.target.value as InventoryPurpose })
+              }
+              className="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm"
+            >
+              {PURPOSES.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="space-y-1.5">
@@ -419,6 +454,20 @@ export function InventoryManager({
               value={draft.sale_price}
               onChange={(e) => setDraft({ ...draft, sale_price: e.target.value })}
               placeholder="e.g. Rs. 38,00,000"
+              className="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="inv-rent" className="text-xs font-semibold text-[#e8cf94] block">
+              Rent Amount
+            </label>
+            <input
+              id="inv-rent"
+              type="text"
+              value={draft.rent_amount}
+              onChange={(e) => setDraft({ ...draft, rent_amount: e.target.value })}
+              placeholder="e.g. Rs. 35,000 / mo"
               className="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm"
             />
           </div>
@@ -540,21 +589,34 @@ export function InventoryManager({
 
         {/* Sheet Filters */}
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div className="relative sm:col-span-6">
+          <div className="relative sm:col-span-5">
             <Search className="w-4 h-4 text-[#c8a566] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search project, floor, size, price, contact person..."
+              placeholder="Search project, floor, size, price, rent, contact..."
               className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm"
             />
           </div>
           <select
+            value={purposeFilter}
+            onChange={(e) => setPurposeFilter(e.target.value)}
+            aria-label="Filter by purpose"
+            className="glass-input sm:col-span-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm"
+          >
+            <option value="All">Sale &amp; Rent</option>
+            {PURPOSES.map((p) => (
+              <option key={p} value={p}>
+                {p}
+              </option>
+            ))}
+          </select>
+          <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
             aria-label="Filter by type"
-            className="glass-input sm:col-span-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm"
+            className="glass-input sm:col-span-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm"
           >
             <option value="All">All Types</option>
             {PROPERTY_TYPES.map((t) => (
@@ -567,7 +629,7 @@ export function InventoryManager({
             value={transferFilter}
             onChange={(e) => setTransferFilter(e.target.value)}
             aria-label="Filter by transfer"
-            className="glass-input sm:col-span-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm"
+            className="glass-input sm:col-span-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm"
           >
             <option value="All">All Transfer Types</option>
             {TRANSFER_TYPES.map((tr) => (
@@ -585,12 +647,14 @@ export function InventoryManager({
               <tr className="bg-[#0c2b4a]/80 text-[#e8cf94] text-[11px] uppercase tracking-wider border-b border-[#c8a566]/30">
                 <th className="py-3 px-3 font-bold">S.No</th>
                 <th className="py-3 px-3 font-bold">Project</th>
+                <th className="py-3 px-3 font-bold">Purpose</th>
                 <th className="py-3 px-3 font-bold">Type</th>
                 <th className="py-3 px-3 font-bold">Floor</th>
                 <th className="py-3 px-3 font-bold">Accommodation</th>
                 <th className="py-3 px-3 font-bold">Size</th>
                 <th className="py-3 px-3 font-bold">Bottom</th>
                 <th className="py-3 px-3 font-bold">Sale Price</th>
+                <th className="py-3 px-3 font-bold">Rent</th>
                 <th className="py-3 px-3 font-bold">Transfer</th>
                 <th className="py-3 px-3 font-bold">Dev. Amount</th>
                 <th className="py-3 px-3 font-bold">Contact Person</th>
@@ -600,14 +664,14 @@ export function InventoryManager({
             <tbody className="divide-y divide-white/10">
               {loading ? (
                 <tr>
-                  <td colSpan={12} className="py-10 text-center text-[#b9c3cf]">
+                  <td colSpan={14} className="py-10 text-center text-[#b9c3cf]">
                     <Loader2 className="w-5 h-5 animate-spin inline mr-2 text-[#c8a566]" />
                     Loading inventory sheet from Supabase...
                   </td>
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={12} className="py-10 text-center text-[#b9c3cf]">
+                  <td colSpan={14} className="py-10 text-center text-[#b9c3cf]">
                     No inventory entries yet. Fill out the form above and click{" "}
                     <strong className="text-[#e8cf94]">Save Entry to Supabase</strong>.
                   </td>
@@ -622,6 +686,17 @@ export function InventoryManager({
                       {idx + 1}
                     </td>
                     <td className="py-3 px-3 font-semibold whitespace-nowrap">{row.project}</td>
+                    <td className="py-3 px-3 whitespace-nowrap">
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
+                          (row.purpose || "Sale") === "Rent"
+                            ? "bg-sky-500/20 text-sky-200 border-sky-400/35"
+                            : "bg-emerald-500/15 text-emerald-200 border-emerald-400/35"
+                        }`}
+                      >
+                        {row.purpose || "Sale"}
+                      </span>
+                    </td>
                     <td className="py-3 px-3 whitespace-nowrap">
                       <span className="glass-subtle px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#e8cf94]">
                         {row.property_type}
@@ -641,6 +716,9 @@ export function InventoryManager({
                     </td>
                     <td className="py-3 px-3 whitespace-nowrap font-bold text-emerald-300">
                       {row.sale_price || "—"}
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap font-bold text-sky-300">
+                      {row.rent_amount || "—"}
                     </td>
                     <td className="py-3 px-3 whitespace-nowrap">
                       <span
@@ -668,12 +746,14 @@ export function InventoryManager({
                             setDraft({
                               id: row.id,
                               project: row.project,
+                              purpose: row.purpose || "Sale",
                               property_type: row.property_type,
                               floor: row.floor,
                               accommodation: row.accommodation,
                               size: row.size,
                               bottom_price: row.bottom_price,
                               sale_price: row.sale_price,
+                              rent_amount: row.rent_amount || "",
                               transfer_type: row.transfer_type,
                               development_amount: row.development_amount,
                               contact_person: row.contact_person,

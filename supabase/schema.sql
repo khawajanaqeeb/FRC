@@ -86,18 +86,23 @@ CREATE TABLE IF NOT EXISTS public.newsletter (
 CREATE TABLE IF NOT EXISTS public.inventory (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     project TEXT NOT NULL,
+    purpose TEXT NOT NULL DEFAULT 'Sale' CHECK (purpose IN ('Sale', 'Rent')),
     property_type TEXT NOT NULL CHECK (property_type IN ('Flat', 'Shop', 'Plot', 'Villa', 'Farm House')),
     floor TEXT NOT NULL DEFAULT '',
     accommodation TEXT NOT NULL DEFAULT '',
     size TEXT NOT NULL DEFAULT '',
     bottom_price TEXT NOT NULL DEFAULT '',
     sale_price TEXT NOT NULL DEFAULT '',
+    rent_amount TEXT NOT NULL DEFAULT '',
     transfer_type TEXT NOT NULL CHECK (transfer_type IN ('With Transfer', 'Without Transfer')),
     development_amount TEXT NOT NULL DEFAULT '',
     contact_person TEXT NOT NULL DEFAULT '',
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.inventory ADD COLUMN IF NOT EXISTS purpose TEXT NOT NULL DEFAULT 'Sale';
+ALTER TABLE public.inventory ADD COLUMN IF NOT EXISTS rent_amount TEXT NOT NULL DEFAULT '';
 
 -- Helpful Indexes
 CREATE INDEX IF NOT EXISTS idx_properties_city ON public.properties (city);

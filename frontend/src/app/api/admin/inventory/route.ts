@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthorized } from "@/lib/admin-auth";
 import { getSupabaseServerClient } from "@/lib/supabase";
-import type { InventoryPropertyType, InventoryTransferType } from "@/types/frc";
+import type {
+  InventoryPropertyType,
+  InventoryPurpose,
+  InventoryTransferType,
+} from "@/types/frc";
+
+const ALLOWED_PURPOSES = new Set<InventoryPurpose>(["Sale", "Rent"]);
 
 const ALLOWED_TYPES = new Set<InventoryPropertyType>([
   "Flat",
@@ -59,11 +65,18 @@ export async function POST(request: NextRequest) {
   }
 
   const project = String(body.project ?? "").trim();
+  const purpose = (String(body.purpose ?? "Sale").trim() || "Sale") as InventoryPurpose;
   const propertyType = String(body.property_type ?? "") as InventoryPropertyType;
   const transferType = String(body.transfer_type ?? "") as InventoryTransferType;
 
   if (!project) {
     return NextResponse.json({ detail: "Project name is required." }, { status: 422 });
+  }
+  if (!ALLOWED_PURPOSES.has(purpose)) {
+    return NextResponse.json(
+      { detail: "Purpose must be Sale or Rent." },
+      { status: 422 },
+    );
   }
   if (!ALLOWED_TYPES.has(propertyType)) {
     return NextResponse.json(
@@ -80,12 +93,14 @@ export async function POST(request: NextRequest) {
 
   const payload = {
     project,
+    purpose,
     property_type: propertyType,
     floor: String(body.floor ?? "").trim(),
     accommodation: String(body.accommodation ?? "").trim(),
     size: String(body.size ?? "").trim(),
     bottom_price: String(body.bottom_price ?? "").trim(),
     sale_price: String(body.sale_price ?? "").trim(),
+    rent_amount: String(body.rent_amount ?? "").trim(),
     transfer_type: transferType,
     development_amount: String(body.development_amount ?? "").trim(),
     contact_person: String(body.contact_person ?? "").trim(),
